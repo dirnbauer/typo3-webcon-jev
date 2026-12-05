@@ -35,8 +35,8 @@
         "typo3/cms-fluid": "^14.3"
     },
     "suggest": {
-        "in2code/powermail": "Routes a submission to the receiver a decision names (needs the TYPO3 v14 fork, github.com/dirnbauer/powermail)",
-        "in2code/powermail_cond": "Adds Jev rule operators to powermail conditions (needs the TYPO3 v14 fork, github.com/dirnbauer/powermail_cond)"
+        "in2code/powermail": "Routes a submission to the receiver a decision names (Powermail 14 for TYPO3 v14, from in2code's Early Access Packagist)",
+        "in2code/powermail_cond": "Adds Jev rule operators to powermail conditions (Powermail Conditions 14 from in2code's Early Access Packagist, with the EvaluateRuleEvent seam, see Build/patches/)"
     },
     "autoload": {
         "psr-4": {
@@ -45,6 +45,7 @@
     },
     "config": {
         "allow-plugins": {
+            "cweagans/composer-patches": true,
             "phpstan/extension-installer": true,
             "typo3/class-alias-loader": true,
             "typo3/cms-composer-installers": true
@@ -60,33 +61,35 @@
         "typo3/cms": {
             "extension-key": "webcon_jev",
             "web-dir": ".Build/Web"
+        },
+        "patches": {
+            "in2code/powermail_cond": {
+                "Let extensions evaluate their own rule operators": "Build/patches/in2code-powermail-cond-evaluate-rule-event.patch"
+            }
         }
     },
     "repositories": [
         {
-            "type": "vcs",
-            "url": "https://github.com/dirnbauer/powermail.git",
+            "name": "in2code",
+            "type": "composer",
+            "url": "https://in2code.repo.packagist.com/webconsulting/",
             "only": [
-                "in2code/powermail"
-            ]
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/dirnbauer/powermail_cond.git",
-            "only": [
+                "in2code/powermail",
                 "in2code/powermail_cond"
             ]
         }
     ],
     "require-dev": {
+        "cweagans/composer-patches": "^2.0",
         "friendsofphp/php-cs-fixer": "^3.95.27",
-        "in2code/powermail": "^14.0",
-        "in2code/powermail_cond": "dev-typo3-v14",
+        "in2code/powermail": "^14.2",
+        "in2code/powermail_cond": "^14.0.1",
         "phpstan/phpstan": "^2.3.1",
         "phpstan/phpstan-phpunit": "^2.1.1",
         "phpunit/phpunit": "^13.4.3",
         "saschaegerer/phpstan-typo3": "^3.1",
         "typo3/cms-install": "^14.3",
+        "typo3/cms-scheduler": "^14.3",
         "typo3/coding-standards": "^0.9",
         "typo3/testing-framework": "^9.7"
     },
@@ -108,6 +111,6 @@
         "ci:tests:functional": "php -d memory_limit=1G .Build/bin/phpunit -c Build/phpunit/FunctionalTests.xml",
         "fix:cgl": ".Build/bin/php-cs-fixer fix"
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }

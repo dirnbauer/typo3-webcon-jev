@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\WebconJev\Tests\Functional\Debug;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
 use TYPO3\CMS\Core\Http\NormalizedParams;
@@ -29,6 +30,7 @@ use Webconsulting\WebconJev\Service\DecisionOutcome;
  * The real template and presenter, with powermail_cond's rows in the database: every rule is
  * named by its condition and says which field it shows or hides.
  */
+#[Group('powermail')]
 final class DebugPanelTest extends FunctionalTestCase
 {
     protected array $coreExtensionsToLoad = ['backend', 'install', 'frontend', 'extbase', 'fluid', 'scheduler'];

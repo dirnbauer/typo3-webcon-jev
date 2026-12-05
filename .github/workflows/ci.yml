@@ -12,13 +12,16 @@ env:
   # The job token is for the API rate limit of the public packages.
   COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
 
-# The powermail forks (dirnbauer/powermail, dirnbauer/powermail_cond) are
-# private, so the job token cannot download them. Each fork has a read-only
-# deploy key; both private keys sit in the POWERMAIL_FORKS_DEPLOY_KEYS secret,
-# each with the fork's git@github.com URL as its comment. webfactory/ssh-agent
-# loads them and points git at the matching key for each fork's URL, and
-# Composer installs in2code/* from source (git over SSH) instead of the
-# archive download, which needs API access to the repository.
+# Powermail 14 and Powermail Conditions 14 come from in2code's Early Access
+# Packagist, which needs a licensed token. GitHub has no copy of it (this
+# repository is public), so every job drops the two packages, their repository
+# and the powermail_cond patch from the runner's throw-away checkout before
+# `composer install` (Build/Scripts/ci-drop-private-packages.sh), the same way
+# the TYPO3 lab's Quality job does. Then PHPStan ignores only the errors that
+# name a Powermail class (Build/phpstan/without-powermail.neon) and PHPUnit
+# leaves out the `powermail` group. Those parts run where Powermail is
+# installed: `composer ci` in a local install with the token, and the lab's
+# `ddev check-powermail` and Jev demo forms.
 
 jobs:
   lint:
@@ -33,13 +36,8 @@ jobs:
           tools: composer:v2
           extensions: intl, sodium
       - run: composer validate --strict
-      - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.POWERMAIL_FORKS_DEPLOY_KEYS }}
-      - name: Install the powermail forks from source
-        run: |
-          composer config --global preferred-install.'in2code/*' source
-          composer config --global preferred-install.'*' dist
+      - name: Drop the licensed in2code packages from this checkout
+        run: Build/Scripts/ci-drop-private-packages.sh
       - run: composer install --no-interaction --no-progress
       - name: Audit all dependencies
         run: composer audit --abandoned=fail
@@ -69,15 +67,10 @@ jobs:
           coverage: none
           tools: composer:v2
           extensions: intl, sodium
-      - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.POWERMAIL_FORKS_DEPLOY_KEYS }}
-      - name: Install the powermail forks from source
-        run: |
-          composer config --global preferred-install.'in2code/*' source
-          composer config --global preferred-install.'*' dist
+      - name: Drop the licensed in2code packages from this checkout
+        run: Build/Scripts/ci-drop-private-packages.sh
       - run: composer install --no-interaction --no-progress
-      - run: composer ci:phpstan
+      - run: .Build/bin/phpstan analyse -c Build/phpstan/without-powermail.neon --no-progress --memory-limit=1G
 
   unit:
     name: Unit tests (PHP ${{ matrix.php }})
@@ -94,15 +87,10 @@ jobs:
           coverage: none
           tools: composer:v2
           extensions: intl, sodium
-      - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.POWERMAIL_FORKS_DEPLOY_KEYS }}
-      - name: Install the powermail forks from source
-        run: |
-          composer config --global preferred-install.'in2code/*' source
-          composer config --global preferred-install.'*' dist
+      - name: Drop the licensed in2code packages from this checkout
+        run: Build/Scripts/ci-drop-private-packages.sh
       - run: composer install --no-interaction --no-progress
-      - run: composer ci:tests:unit
+      - run: composer ci:tests:unit -- --exclude-group powermail
 
   functional:
     name: Functional tests (PHP ${{ matrix.php }}, MariaDB 10.11)
@@ -138,12 +126,7 @@ jobs:
           coverage: none
           tools: composer:v2
           extensions: intl, mbstring, pdo_mysql, mysqli, gd, zip, sodium
-      - uses: webfactory/ssh-agent@e83874834305fe9a4a2997156cb26c5de65a8555 # v0.10.0
-        with:
-          ssh-private-key: ${{ secrets.POWERMAIL_FORKS_DEPLOY_KEYS }}
-      - name: Install the powermail forks from source
-        run: |
-          composer config --global preferred-install.'in2code/*' source
-          composer config --global preferred-install.'*' dist
+      - name: Drop the licensed in2code packages from this checkout
+        run: Build/Scripts/ci-drop-private-packages.sh
       - run: composer install --no-interaction --no-progress
-      - run: composer ci:tests:functional
+      - run: composer ci:tests:functional -- --exclude-group powermail

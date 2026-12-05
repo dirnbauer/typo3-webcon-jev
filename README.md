@@ -25,7 +25,7 @@ distribution behind each answer and where a submission would have gone; read eve
 been made with its latency and its cost; and check whether the API is reachable at all.
 
 **Two optional powermail integrations.** Rule operators so a
-[powermail condition](https://github.com/dirnbauer/powermail_cond) can consult a decision — show
+[powermail condition](https://github.com/in2code-de/powermail_cond) can consult a decision — show
 this field only when Jev says the message is a bug report — and a router that addresses a
 submission to the department that should answer it.
 
@@ -47,8 +47,8 @@ a clear read. Each decision sets its own threshold, and an answer that does not 
 | TYPO3 | 14.3 LTS |
 | PHP | 8.4+ |
 | netresearch/nr-vault | ^0.16 or ^1.0 — holds the API token |
-| in2code/powermail | optional — enables the routing (needs the [v14 fork](https://github.com/dirnbauer/powermail)) |
-| in2code/powermail_cond | optional — enables the rule operators (needs the [v14 fork](https://github.com/dirnbauer/powermail_cond)) |
+| in2code/powermail | optional — enables the routing (Powermail 14 for TYPO3 v14, from in2code's Early Access Packagist) |
+| in2code/powermail_cond | optional — enables the rule operators (Powermail Conditions 14 from in2code's Early Access Packagist, with the `EvaluateRuleEvent` patch in `Build/patches/`) |
 
 Upgrading from 0.1: the module no longer needs `webconsulting/typo3-shadcn-ui` — remove it if
 nothing else uses it — and it moved from Admin Tools to Admin → Jev decisions. Old bookmarks still
@@ -123,8 +123,8 @@ module counts fallbacks next to runs — per decision in the list, and in total 
 
 ## powermail conditions
 
-With the [v14 fork of powermail_cond](https://github.com/dirnbauer/powermail_cond) installed, a rule
-gains six operators — *Jev chose*, *did not choose*, *scored at least*, *scored below*, *says yes at
+With powermail_cond 14 installed and its `EvaluateRuleEvent` in place, a rule gains six operators
+(values 100–105) — *Jev chose*, *did not choose*, *scored at least*, *scored below*, *says yes at
 least*, *says yes below*. Pick a decision and one of its questions; only questions whose type the
 operator can read are offered.
 

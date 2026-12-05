@@ -1,0 +1,14 @@
+# PHPStan for the CI checkout without in2code's licensed packages
+# (Build/Scripts/ci-drop-private-packages.sh). Everything is analysed as in
+# phpstan.neon; only the errors that name a class of Powermail or Powermail
+# Conditions are ignored, because those classes are not installed there.
+# With the packages installed, run `composer ci:phpstan` (phpstan.neon).
+includes:
+    - ../../phpstan.neon
+
+parameters:
+    ignoreErrors:
+        -
+            identifier: class.notFound
+            message: '#In2code\\Powermail(Cond)?\\#'
+            reportUnmatched: false

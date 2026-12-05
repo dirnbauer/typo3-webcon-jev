@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\WebconJev\Tests\Functional\Powermail;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\EventDispatcher\ListenerProvider;
 use TYPO3\CMS\Core\Schema\SearchableSchemaFieldsCollector;
@@ -18,6 +19,7 @@ use Webconsulting\WebconJev\Powermail\MailRoutingListener;
  * registrations must actually appear — or the guards are hiding the integration rather than
  * protecting the boot.
  */
+#[Group('powermail')]
 final class OptionalIntegrationsTest extends FunctionalTestCase
 {
     // powermail declares scheduler as a hard dependency; the package manager refuses to load

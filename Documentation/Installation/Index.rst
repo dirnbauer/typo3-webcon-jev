@@ -25,10 +25,13 @@ Requirements
         -   Holds the API token, encrypted and audited
     *   -   ``in2code/powermail``
         -   optional
-        -   Enables routing a submission to a department. Needs the TYPO3 v14 fork
+        -   Enables routing a submission to a department. Powermail 14 for TYPO3 v14 comes from
+            in2code's Early Access Packagist
     *   -   ``in2code/powermail_cond``
         -   optional
-        -   Enables the Jev rule operators. Needs the TYPO3 v14 fork
+        -   Enables the Jev rule operators. Powermail Conditions 14 from in2code's Early Access
+            Packagist, plus the ``EvaluateRuleEvent`` patch in ``Build/patches/`` (14.0.1 does not
+            ship that event yet)
 
 The backend module needs nothing else: it is built from TYPO3's own backend components.
 

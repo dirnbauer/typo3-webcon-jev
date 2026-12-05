@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\WebconJev\Tests\Functional\Seeding;
 
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\NullOutput;
@@ -21,6 +22,7 @@ use Webconsulting\WebconJev\Support\Cast;
  * The lab page lists the examples next to EXT:desiderio's own forms. A reseed gives the example
  * pages new uids, so the list has to be rebuilt with them rather than added to.
  */
+#[Group('powermail')]
 final class ExampleSeederTest extends FunctionalTestCase
 {
     // The seeder writes powermail and powermail_cond records; see OptionalIntegrationsTest for

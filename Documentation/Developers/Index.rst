@@ -145,7 +145,7 @@ or whose extension has since been removed — is shown as written.
 Adding your own rule operator to powermail_cond
 ===============================================
 
-The v14 fork reserves rule operator values from
+The ``EvaluateRuleEvent`` patch (``Build/patches/``) reserves rule operator values from
 :php:`Rule::OPERATOR_THIRD_PARTY_OFFSET` (100) upwards for other extensions. A rule carrying one is
 handed to listeners of :php:`In2code\PowermailCond\Event\EvaluateRuleEvent`, which sees the rule,
 the whole form with its submitted values, and the start field:
@@ -164,7 +164,7 @@ the whole form with its submitted values, and the start field:
 Register the operator in the TCA of ``tx_powermailcond_domain_model_rule`` and add whatever columns
 it needs there. A rule whose operator no listener recognises never applies.
 
-This is how the Jev operators work, and it is why no Jev knowledge lives in the fork.
+This is how the Jev operators work, and it is why no Jev knowledge lives in the patch.
 
 Sensitive fields
 ================

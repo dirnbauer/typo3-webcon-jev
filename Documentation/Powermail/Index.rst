@@ -10,8 +10,8 @@ Two integrations, both optional and both registered only when the extension they
 Conditions
 ==========
 
-With the `TYPO3 v14 fork of powermail_cond <https://github.com/dirnbauer/powermail_cond>`__
-installed, a rule gains six operators:
+With Powermail Conditions 14 (in2code's Early Access Packagist) and the ``EvaluateRuleEvent`` patch
+from ``Build/patches/`` installed, a rule gains six operators, values 100 to 105:
 
 ..  list-table::
     :header-rows: 1

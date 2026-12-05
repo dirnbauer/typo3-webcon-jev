@@ -7,6 +7,7 @@ namespace Webconsulting\WebconJev\Tests\Unit\Powermail;
 use In2code\Powermail\Domain\Model\Field;
 use In2code\Powermail\Domain\Model\Form;
 use In2code\Powermail\Domain\Model\Page;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -16,6 +17,7 @@ use Webconsulting\WebconJev\Powermail\FormStateCollector;
  * The state a condition reads while the visitor types has to match the one routing reads from
  * the submitted mail, or a decision without a state template answers two different questions.
  */
+#[Group('powermail')]
 final class FormStateCollectorTest extends TestCase
 {
     protected function setUp(): void
