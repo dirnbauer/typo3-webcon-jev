@@ -524,6 +524,9 @@ final readonly class ExampleSeeder
         $pageUid = $this->insert('pages', [
             'pid' => $labPageUid,
             'title' => Cast::string($example['titleEn'] ?? null),
+            // The meta description: without one, every example page showed the
+            // site's English fallback, also in German (QA crawl of 2026-12-05).
+            'description' => Cast::string($example['descriptionEn'] ?? null),
             'doktype' => 1,
             'slug' => self::SLUG_PREFIX . $slug,
             'sorting' => $sorting,
@@ -533,6 +536,7 @@ final readonly class ExampleSeeder
         $this->insert('pages', [
             'pid' => $labPageUid,
             'title' => Cast::string($example['titleDe'] ?? null),
+            'description' => Cast::string($example['descriptionDe'] ?? null),
             'doktype' => 1,
             'slug' => self::SLUG_PREFIX . $slug . '-de',
             'sorting' => $sorting + 1,

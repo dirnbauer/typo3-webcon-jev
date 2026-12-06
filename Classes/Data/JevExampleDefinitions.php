@@ -24,7 +24,7 @@ use Webconsulting\WebconJev\Powermail\JevOperator;
  * @phpstan-type Question array{name: string, type: string, en: string, de: string, criteria: list<Criterion>}
  * @phpstan-type Rule array{start: string, operator: JevOperator, question: string, expect: string, threshold: float}
  * @phpstan-type Condition array{titleEn: string, titleDe: string, target: string, show: bool, conjunction?: 'AND'|'OR', rules: list<Rule>}
- * @phpstan-type Example array{slug: string, number: string, titleEn: string, titleDe: string, introEn: string, introDe: string, summaryEn: string, summaryDe: string, moresteps: bool, routingQuestion: string, decision: array{identifier: string, titleEn: string, titleDe: string, descriptionEn: string, descriptionDe: string, stateTemplate: string, threshold: float, defaultOutcome: string, questions: list<Question>}, pages: list<ExamplePage>, conditions: list<Condition>}
+ * @phpstan-type Example array{slug: string, number: string, titleEn: string, titleDe: string, descriptionEn: string, descriptionDe: string, introEn: string, introDe: string, summaryEn: string, summaryDe: string, moresteps: bool, routingQuestion: string, decision: array{identifier: string, titleEn: string, titleDe: string, descriptionEn: string, descriptionDe: string, stateTemplate: string, threshold: float, defaultOutcome: string, questions: list<Question>}, pages: list<ExamplePage>, conditions: list<Condition>}
  */
 final class JevExampleDefinitions
 {
@@ -54,6 +54,8 @@ final class JevExampleDefinitions
             'number' => '07',
             'titleEn' => 'Powermail 07: Smart contact routing',
             'titleDe' => 'Powermail 07: Intelligente Kontaktweiterleitung',
+            'descriptionEn' => 'One contact form for five departments: Jev reads the message and sends it to the team that should answer, or to the default address.',
+            'descriptionDe' => 'Ein Kontaktformular für fünf Abteilungen: Jev liest die Nachricht und schickt sie an das Team, das antworten soll, oder an die Standardadresse.',
             'introEn' => 'One contact form, five departments, no dropdown asking the visitor which one they need. Jev reads the message and the submission goes to whoever should answer it — and to the default address whenever it is not sure enough.',
             'introDe' => 'Ein Kontaktformular, fünf Abteilungen, kein Auswahlfeld, das den Besucher fragt, welche er braucht. Jev liest die Nachricht, und die Einsendung geht an die zuständige Stelle — und an die Standardadresse, sobald es zu unsicher ist.',
             'tryEn' => [
@@ -127,6 +129,8 @@ final class JevExampleDefinitions
             'number' => '08',
             'titleEn' => 'Powermail 08: Support triage',
             'titleDe' => 'Powermail 08: Support-Triage',
+            'descriptionEn' => 'A support form that asks for reproduction steps only for a bug report and warns about escalation only when the problem sounds serious.',
+            'descriptionDe' => 'Ein Supportformular, das nur bei einem Fehlerbericht nach den Schritten zum Nachstellen fragt und nur bei einem ernsten Problem vor Eskalation warnt.',
             'introEn' => 'The form asks for reproduction steps only when your text is a bug report. It warns about escalation only when the problem sounds serious. Two questions, two different primitives, both answered in the same call.',
             'introDe' => 'Das Formular fragt nur dann nach Reproduktionsschritten, wenn Ihr Text eine Fehlermeldung ist. Auf den Eskalationsweg weist es nur hin, wenn das Problem ernst klingt. Zwei Fragen, zwei verschiedene Primitive, beide im selben Aufruf beantwortet.',
             'tryEn' => [
@@ -250,6 +254,8 @@ final class JevExampleDefinitions
             'number' => '09',
             'titleEn' => 'Powermail 09: Spam and quality gate',
             'titleDe' => 'Powermail 09: Spam- und Qualitätsfilter',
+            'descriptionEn' => 'Jev reads the message itself: spam and three words of effort hide the send button with a note, while borderline messages go through.',
+            'descriptionDe' => 'Jev liest die Nachricht selbst: Spam und drei hingeworfene Wörter blenden den Senden-Button mit einem Hinweis aus, Grenzfälle gehen durch.',
             'introEn' => 'A captcha proves you are human; it says nothing about whether the message is worth sending. Here Jev reads the message itself: obvious spam and three words of effort both hide the send button, with a note saying what is missing. Everything borderline goes through — the gate is deliberately generous, because a false positive costs a real enquiry.',
             'introDe' => 'Ein Captcha beweist, dass Sie ein Mensch sind; über die Nachricht sagt es nichts. Hier liest Jev die Nachricht selbst: offensichtlicher Spam und drei Wörter Aufwand blenden den Senden-Button aus, mit einem Hinweis, was fehlt. Alles Grenzwertige geht durch — der Filter ist bewusst großzügig, weil ein Fehlalarm eine echte Anfrage kostet.',
             'tryEn' => [
@@ -377,6 +383,8 @@ final class JevExampleDefinitions
             'number' => '10',
             'titleEn' => 'Powermail 10: Project enquiry that branches',
             'titleDe' => 'Powermail 10: Projektanfrage, die sich verzweigt',
+            'descriptionEn' => 'Describe the project in your own words, and what you wrote decides the questions of step two: no category dropdown, no needless questions.',
+            'descriptionDe' => 'Beschreiben Sie das Projekt mit eigenen Worten, und Ihr Text bestimmt die Fragen von Schritt zwei: keine Kategorieauswahl, keine überflüssigen Fragen.',
             'introEn' => 'Describe the project in your own words on step one. What you wrote decides what step two asks. A small job never sees the procurement questions, and the NDA block appears only when the description suggests one. Nobody picks a category from a dropdown.',
             'introDe' => 'Beschreiben Sie das Projekt auf Schritt eins in eigenen Worten. Das Geschriebene entscheidet, was Schritt zwei fragt. Ein kleiner Auftrag sieht die Beschaffungsfragen nie, und der NDA-Block erscheint nur, wenn die Beschreibung darauf hindeutet. Niemand wählt eine Kategorie aus einer Liste.',
             'tryEn' => [
@@ -534,6 +542,8 @@ final class JevExampleDefinitions
             'number' => '11',
             'titleEn' => 'Powermail 11: Job application, routed by its text',
             'titleDe' => 'Powermail 11: Bewerbung, nach Inhalt zugeordnet',
+            'descriptionEn' => 'Jev reads the covering letter for role, seniority and remote work, asks only the questions that follow, and leaves unclear cases to a person.',
+            'descriptionDe' => 'Jev liest im Anschreiben Rolle, Erfahrung und Wunsch nach Remote-Arbeit, stellt nur die passenden Folgefragen und überlässt unklare Fälle einem Menschen.',
             'introEn' => 'Paste what you would put in a covering letter. Jev reads it for the role, the seniority and whether you ask to work remotely. Step two asks when you could start, plus only the questions that follow from those answers. Routing is confidence-gated: below the threshold, a person sorts the application and the run log says so. For a decision about someone\'s career, that is the honest behaviour.',
             'introDe' => 'Fügen Sie ein, was Sie in ein Anschreiben schreiben würden. Jev liest daraus die Rolle, die Erfahrungsstufe und ob Sie um Remote-Arbeit bitten. Schritt zwei fragt, wann Sie anfangen könnten, und stellt nur die Fragen, die sich daraus ergeben. Die Weiterleitung ist konfidenzgesteuert: Unterhalb der Schwelle sichtet ein Mensch die Bewerbung, und das Protokoll sagt das auch. Bei einer Entscheidung über jemandes Laufbahn ist das ehrlich.',
             'tryEn' => [

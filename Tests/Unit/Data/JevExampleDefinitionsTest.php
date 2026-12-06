@@ -32,6 +32,23 @@ final class JevExampleDefinitionsTest extends TestCase
     }
 
     /**
+     * The page's meta description in both languages, short enough for a search result.
+     *
+     * @param Example $example
+     */
+    #[Test]
+    #[DataProvider('examples')]
+    public function aPageHasADescriptionInEachLanguage(array $example): void
+    {
+        foreach (['descriptionEn', 'descriptionDe'] as $key) {
+            $description = $example[$key];
+            self::assertNotSame('', trim($description), $key);
+            self::assertLessThanOrEqual(160, mb_strlen($description), $key);
+        }
+        self::assertNotSame($example['descriptionEn'], $example['descriptionDe']);
+    }
+
+    /**
      * @param Example $example
      */
     #[Test]
