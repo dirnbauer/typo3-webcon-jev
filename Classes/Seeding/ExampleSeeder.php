@@ -525,7 +525,7 @@ final readonly class ExampleSeeder
             'pid' => $labPageUid,
             'title' => Cast::string($example['titleEn'] ?? null),
             // The meta description: without one, every example page showed the
-            // site's English fallback, also in German (QA crawl of 2026-12-05).
+            // site's English fallback, also in German (found by a crawl of the lab's sites on 2026-12-05).
             'description' => Cast::string($example['descriptionEn'] ?? null),
             'doktype' => 1,
             'slug' => self::SLUG_PREFIX . $slug,
