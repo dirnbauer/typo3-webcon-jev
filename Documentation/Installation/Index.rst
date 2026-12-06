@@ -47,7 +47,8 @@ Install
 
 ..  code-block:: bash
 
-    composer require webconsulting/webcon-jev
+    composer config repositories.webcon-jev vcs https://github.com/dirnbauer/typo3-webcon-jev.git
+    composer require webconsulting/webcon-jev:^0.3
     vendor/bin/typo3 extension:setup
 
 ..  _installation-token:

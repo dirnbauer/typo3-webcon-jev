@@ -56,8 +56,11 @@ arrive there; nothing in the database changes.
 
 ## Install
 
+The package is not on Packagist; Composer installs it from its GitHub repository:
+
 ```bash
-composer require webconsulting/webcon-jev
+composer config repositories.webcon-jev vcs https://github.com/dirnbauer/typo3-webcon-jev.git
+composer require webconsulting/webcon-jev:^0.3
 vendor/bin/typo3 extension:setup
 ```
 
