@@ -210,4 +210,13 @@ want to handle `JevException` yourself.
 
 Copyright (C) 2026 webconsulting GmbH
 
-This package contains no third-party material.
+### Third-party material
+
+`Build/patches/in2code-powermail-cond-evaluate-rule-event.patch` is a patch against
+`in2code/powermail_cond` 14.0.1 (Powermail Conditions by in2code GmbH, from in2code's Early Access
+Packagist). Its context lines and the one line it removes are in2code's code from
+`Classes/Domain/Model/Rule.php` and `Configuration/Services.yaml`; the added lines and the new
+`EvaluateRuleEvent` class are webconsulting's. Powermail Conditions is licensed under the GNU
+General Public License, version 2 or later (`GPL-2.0-or-later`, as its `composer.json` states). The
+patch is applied only in development (`Build/` stays out of the Composer dist archive). Everything
+else in this package is webconsulting's own work.
