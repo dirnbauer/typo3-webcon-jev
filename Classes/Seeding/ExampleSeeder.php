@@ -28,7 +28,7 @@ use Webconsulting\WebconJev\Support\Cast;
  */
 final readonly class ExampleSeeder
 {
-    public const SLUG_PREFIX = '/desiderio-powermail-jev/';
+    public const SLUG_PREFIX = '/desiderio/forms/jev/';
     public const FORM_MARKER = 'webcon-jev-demo';
     /** Kept in tt_content.rowDescription, where an editor sees it in the page module. */
     public const OVERVIEW_MARKER = 'Seeded by webcon-jev:examples:seed. A reseed replaces it.';
