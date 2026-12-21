@@ -135,11 +135,10 @@ template "Jev decisions" to a TypoScript record on a site without sets. Both loa
           plugin.tx_webconjev.settings.debug = 1
         [END]
 
-    The panel under a form needs powermail_cond's ``powermailcond:processed`` event. in2code's
-    Powermail Conditions 14.0.1 does not dispatch it yet; the TYPO3 lab adds it with a patch
-    (``in2code-powermail-cond-frontend-wait-and-processed-event.patch``). The script that listens for it is
-    added to every page with a powermail form while the setup value is on, however it was set,
-    so a condition scoping the switch shows the panel while typing too.
+    The debug panel listens for a bubbling ``powermailcond:processed`` event with the
+    condition response in ``detail``. The TYPO3 lab provides this in its site package.
+    With the original Conditions 14.0.1 script, the panel cannot show live changes.
+
 
 A cold cache costs more than the call
 =====================================

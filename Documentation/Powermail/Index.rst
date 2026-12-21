@@ -10,8 +10,8 @@ Two integrations, both optional and both registered only when the extension they
 Conditions
 ==========
 
-With Powermail Conditions 14 (in2code's Early Access Packagist) and the ``EvaluateRuleEvent`` patch
-from ``Build/patches/`` installed, a rule gains six operators, values 100 to 105:
+Install Powermail Conditions 14 from in2code's private Early Access Packagist
+to enable the six Jev operators (100 to 105).
 
 ..  list-table::
     :header-rows: 1
@@ -123,8 +123,12 @@ every request to it 404s:
         map:
           condition.json: 3132
 
-The site also needs the ``in2code/powermail-cond`` site set, which loads the condition JavaScript
-and defines that page type.
+Import the Powermail Conditions TypoScript from your own site set to define the endpoint
+and load the condition script.
+
+..  code-block:: typoscript
+
+    @import 'EXT:powermail_cond/Configuration/TypoScript/setup.typoscript'
 
 A theme that brings its own Powermail form template has to keep Powermail's hook classes on the
 form: ``powermail_form`` and ``powermail_form_{form.uid}`` on the ``<form>`` tag,

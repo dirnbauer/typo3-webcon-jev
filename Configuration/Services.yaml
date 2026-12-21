@@ -19,6 +19,8 @@ services:
       - '../Classes/Powermail/RuleConfiguration.php'
       - '../Classes/Service/Dto/*'
       # Defined in Services.php instead, conditionally on powermail being installed.
+      - '../Classes/Powermail/JevRule.php'
+      - '../Classes/Powermail/JevRuleEvaluator.php'
       - '../Classes/Powermail/JevRuleListener.php'
       - '../Classes/Powermail/MailRoutingListener.php'
 

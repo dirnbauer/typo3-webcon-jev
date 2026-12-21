@@ -5,11 +5,6 @@
 # the in2code token. GitHub has no copy of the token: this repository is
 # public and in2code's Early Access packages are licensed.
 #
-# It changes, in the checkout it runs in: the "in2code" repository, the
-# patch for powermail_cond (extra.patches, patches.lock.json) and the two
-# packages plus cweagans/composer-patches leave composer.json and composer.lock
-# (`composer remove` recomputes the lock's content-hash itself).
-#
 # What CI then does not cover, the parts in the `powermail` test group and
 # Classes/Powermail, is checked where Powermail is installed: in the TYPO3 lab
 # (its `ddev check-powermail` and the Jev demo forms) and in a local install of
@@ -25,13 +20,11 @@ if [ "${1:-}" != "--force" ] && { [ "${CI:-}" != "true" ] || [ "${GITHUB_ACTIONS
 fi
 
 composer config --unset repositories.in2code
-composer config --unset extra.patches
-rm -f patches.lock.json
 composer remove --dev --no-install --no-audit --no-interaction \
-  in2code/powermail in2code/powermail_cond cweagans/composer-patches
+  in2code/powermail in2code/powermail_cond
 
 if grep -q '"name": "in2code/powermail' composer.lock; then
   echo "composer.lock still names an in2code package; another package requires it." >&2
   exit 1
 fi
-echo "Dropped in2code/powermail, in2code/powermail_cond and their patch from this checkout."
+echo "Dropped in2code/powermail, in2code/powermail_cond from this checkout."

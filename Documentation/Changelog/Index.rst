@@ -5,6 +5,12 @@
 Changelog
 =========
 
+0.3.4 — 2026-12-21
+==================
+
+*   Integrate the six Jev operators through Extbase on unmodified Powermail Conditions 14.
+*   Install Powermail from the private in2code Composer repository only.
+
 0.3.0 — 2026-09-28
 ==================
 

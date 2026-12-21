@@ -8,11 +8,7 @@ use Webconsulting\WebconJev\Client\Dto\Answer;
 use Webconsulting\WebconJev\Client\Dto\QuestionType;
 
 /**
- * The rule operators this extension adds to powermail_cond.
- *
- * The values sit in the range powermail_cond reserves for other extensions
- * ({@see \In2code\PowermailCond\Domain\Model\Rule::OPERATOR_THIRD_PARTY_OFFSET}), so they never
- * collide with an operator the fork gains later.
+ * Operator IDs 100–105 are stored in the Powermail Conditions rule table.
  */
 enum JevOperator: int
 {

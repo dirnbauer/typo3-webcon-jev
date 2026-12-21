@@ -48,7 +48,7 @@ a clear read. Each decision sets its own threshold, and an answer that does not 
 | PHP | 8.4+ |
 | netresearch/nr-vault | ^0.16 or ^1.0 — holds the API token |
 | in2code/powermail | optional — enables the routing (Powermail 14 for TYPO3 v14, from in2code's Early Access Packagist) |
-| in2code/powermail_cond | optional — enables the rule operators (Powermail Conditions 14 from in2code's Early Access Packagist, with the `EvaluateRuleEvent` patch in `Build/patches/`) |
+| in2code/powermail_cond | optional — enables the rule operators (Powermail Conditions 14 from in2code's Early Access Packagist) |
 
 Upgrading from 0.1: the module no longer needs `webconsulting/typo3-shadcn-ui` — remove it if
 nothing else uses it — and it moved from Admin Tools to Admin → Jev decisions. Old bookmarks still
@@ -126,7 +126,7 @@ module counts fallbacks next to runs — per decision in the list, and in total 
 
 ## powermail conditions
 
-With powermail_cond 14 installed and its `EvaluateRuleEvent` in place, a rule gains six operators
+With powermail_cond 14 installed, a rule gains six operators
 (values 100–105) — *Jev chose*, *did not choose*, *scored at least*, *scored below*, *says yes at
 least*, *says yes below*. Pick a decision and one of its questions; only questions whose type the
 operator can read are offered.
@@ -209,14 +209,3 @@ want to handle `JevException` yourself.
 [GNU General Public License, version 2 or later](LICENSE) (SPDX: `GPL-2.0-or-later`).
 
 Copyright (C) 2026 webconsulting GmbH
-
-### Third-party material
-
-`Build/patches/in2code-powermail-cond-evaluate-rule-event.patch` is a patch against
-`in2code/powermail_cond` 14.0.1 (Powermail Conditions by in2code GmbH, from in2code's Early Access
-Packagist). Its context lines and the one line it removes are in2code's code from
-`Classes/Domain/Model/Rule.php` and `Configuration/Services.yaml`; the added lines and the new
-`EvaluateRuleEvent` class are webconsulting's. Powermail Conditions is licensed under the GNU
-General Public License, version 2 or later (`GPL-2.0-or-later`, as its `composer.json` states). The
-patch is applied only in development (`Build/` stays out of the Composer dist archive). Everything
-else in this package is webconsulting's own work.

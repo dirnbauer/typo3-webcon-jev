@@ -25,12 +25,13 @@ use Webconsulting\WebconJev\Powermail\MailRoutingListener;
 return static function (ContainerConfigurator $configurator): void {
     $services = $configurator->services();
 
-    if (class_exists(\In2code\PowermailCond\Event\EvaluateRuleEvent::class)) {
+    if (class_exists(\In2code\PowermailCond\Domain\Model\Condition::class)) {
+        $services->set(\Webconsulting\WebconJev\Powermail\JevRuleEvaluator::class)->autowire()->public();
         $services->set(JevRuleListener::class)
             ->autowire()
             ->tag('event.listener', [
                 'identifier' => 'webcon-jev/powermail-cond/evaluate-rule',
-                'event' => \In2code\PowermailCond\Event\EvaluateRuleEvent::class,
+                'event' => \TYPO3\CMS\Extbase\Event\Persistence\AfterObjectThawedEvent::class,
                 'method' => '__invoke',
             ]);
     }

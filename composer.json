@@ -36,7 +36,7 @@
     },
     "suggest": {
         "in2code/powermail": "Routes a submission to the receiver a decision names (Powermail 14 for TYPO3 v14, from in2code's Early Access Packagist)",
-        "in2code/powermail_cond": "Adds Jev rule operators to powermail conditions (Powermail Conditions 14 from in2code's Early Access Packagist, with the EvaluateRuleEvent seam, see Build/patches/)"
+        "in2code/powermail_cond": "Enables Jev rule operators with Powermail Conditions 14 from in2code"
     },
     "autoload": {
         "psr-4": {
@@ -45,7 +45,6 @@
     },
     "config": {
         "allow-plugins": {
-            "cweagans/composer-patches": true,
             "phpstan/extension-installer": true,
             "typo3/class-alias-loader": true,
             "typo3/cms-composer-installers": true
@@ -61,11 +60,6 @@
         "typo3/cms": {
             "extension-key": "webcon_jev",
             "web-dir": ".Build/Web"
-        },
-        "patches": {
-            "in2code/powermail_cond": {
-                "Let extensions evaluate their own rule operators": "Build/patches/in2code-powermail-cond-evaluate-rule-event.patch"
-            }
         }
     },
     "repositories": [
@@ -80,7 +74,6 @@
         }
     ],
     "require-dev": {
-        "cweagans/composer-patches": "^2.0",
         "friendsofphp/php-cs-fixer": "^3.95.27",
         "in2code/powermail": "^14.2",
         "in2code/powermail_cond": "^14.0.1",

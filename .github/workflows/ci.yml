@@ -14,8 +14,7 @@ env:
 
 # Powermail 14 and Powermail Conditions 14 come from in2code's Early Access
 # Packagist, which needs a licensed token. GitHub has no copy of it (this
-# repository is public), so every job drops the two packages, their repository
-# and the powermail_cond patch from the runner's throw-away checkout before
+# repository is public), so every job drops the two packages and their repository from the runner's throw-away checkout before
 # `composer install` (Build/Scripts/ci-drop-private-packages.sh), the same way
 # the TYPO3 lab's Quality job does. Then PHPStan ignores only the errors that
 # name a Powermail class (Build/phpstan/without-powermail.neon) and PHPUnit

@@ -30,8 +30,8 @@ Requirements
     *   -   ``in2code/powermail_cond``
         -   optional
         -   Enables the Jev rule operators. Powermail Conditions 14 from in2code's Early Access
-            Packagist, plus the ``EvaluateRuleEvent`` patch in ``Build/patches/`` (14.0.1 does not
-            ship that event yet)
+            Packagist. Starting with Jev 0.3.4, remove the old rule patch from the host
+            project and reinstall the original Conditions package.
 
 The backend module needs nothing else: it is built from TYPO3's own backend components.
 

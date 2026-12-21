@@ -7,6 +7,11 @@ includes:
     - ../../phpstan.neon
 
 parameters:
+    excludePaths:
+        analyse:
+            - ../../Classes/Powermail/JevRule.php
+            - ../../Classes/Powermail/JevRuleListener.php
+            - ../../Tests/Functional/Powermail/OptionalIntegrationsTest.php
     ignoreErrors:
         -
             identifier: class.notFound

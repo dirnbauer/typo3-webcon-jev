@@ -142,29 +142,17 @@ The label is anything :php:`LanguageService::sL()` resolves: an ``LLL:`` referen
 domain reference (``my_extension.messages:jev.context``) or plain text. A context nobody labelled —
 or whose extension has since been removed — is shown as written.
 
-Adding your own rule operator to powermail_cond
-===============================================
+How Jev rules are evaluated
+===========================
 
-The ``EvaluateRuleEvent`` patch (``Build/patches/``) reserves rule operator values from
-:php:`Rule::OPERATOR_THIRD_PARTY_OFFSET` (100) upwards for other extensions. A rule carrying one is
-handed to listeners of :php:`In2code\PowermailCond\Event\EvaluateRuleEvent`, which sees the rule,
-the whole form with its submitted values, and the start field:
+Extbase dispatches AfterObjectThawedEvent when it restores a condition. JevRuleListener
+keeps the original order and replaces only operators 100–105 with JevRule adapters
+in memory. The condition engine still controls AND, OR and repeated evaluation.
+JevRuleEvaluator reads the decision configuration by the original rule UID and shares
+a result across rules for the same decision and form during the request.
 
-..  code-block:: php
-
-    public function __invoke(EvaluateRuleEvent $event): void
-    {
-        if ($event->getOperation() !== self::MY_OPERATOR) {
-            return;   // not mine
-        }
-
-        $event->setResult($this->evaluate($event->getForm()));
-    }
-
-Register the operator in the TCA of ``tx_powermailcond_domain_model_rule`` and add whatever columns
-it needs there. A rule whose operator no listener recognises never applies.
-
-This is how the Jev operators work, and it is why no Jev knowledge lives in the patch.
+The optional registration in Configuration/Services.php depends on the Condition class.
+Use the private in2code Composer repository to run the Powermail integration tests locally.
 
 Sensitive fields
 ================

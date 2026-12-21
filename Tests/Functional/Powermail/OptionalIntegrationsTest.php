@@ -29,12 +29,38 @@ final class OptionalIntegrationsTest extends FunctionalTestCase
     protected array $testExtensionsToLoad = ['nr_vault', 'powermail', 'powermail_cond', 'webcon_jev'];
 
     #[Test]
+    public function mappedConditionsKeepNativeRulesAndAdaptOnlyJevOperatorsInOrder(): void
+    {
+        $table = 'tx_powermailcond_domain_model_rule';
+        $connection = $this->getConnectionPool()->getConnectionForTable($table);
+        foreach ([4, 100, 101, 102, 103, 104, 105, 106] as $sort => $operator) {
+            $connection->insert($table, [
+                'uid' => $sort + 1,
+                'conditions' => 1,
+                'sorting' => $sort,
+                'ops' => $operator,
+                'title' => 'Test',
+                'cond_string' => '',
+            ]);
+        }
+        $mapper = $this->get(\TYPO3\CMS\Extbase\Persistence\Generic\Mapper\DataMapper::class);
+        $condition = $mapper->map(\In2code\PowermailCond\Domain\Model\Condition::class, [['uid' => 1, 'pid' => 0, 'rules' => 8]])[0];
+        $rules = $condition->getRules()->toArray();
+        self::assertCount(8, $rules);
+        foreach ($rules as $index => $rule) {
+            self::assertSame($index + 1, $rule->getUid());
+            self::assertSame($index > 0 && $index < 7, $rule instanceof \Webconsulting\WebconJev\Powermail\JevRule);
+        }
+        self::assertFalse($condition->_isDirty());
+    }
+
+    #[Test]
     public function theConditionOperatorAndTheRouterAreListening(): void
     {
         $listeners = $this->registeredListeners();
 
         self::assertContains(
-            [\In2code\PowermailCond\Event\EvaluateRuleEvent::class, JevRuleListener::class, '__invoke'],
+            [\TYPO3\CMS\Extbase\Event\Persistence\AfterObjectThawedEvent::class, JevRuleListener::class, '__invoke'],
             $listeners,
         );
         self::assertContains(

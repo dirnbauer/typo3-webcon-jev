@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 — 2026-12-21
+
+- Adapt operators 100–105 through the Extbase AfterObjectThawedEvent. Install the original Powermail Conditions 14 package from the licensed in2code repository. Remove the earlier rule patch from the host project and reinstall the package.
+- Seed example forms under the Desiderio demo forms.
+
 ## 0.3.3 — 2026-12-09
 
 ### Changed
