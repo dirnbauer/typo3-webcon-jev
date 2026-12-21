@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 — 2026-12-21
+
+- Update the development lock to TYPO3 14.3.14 and refresh dependencies checked by CI. The runtime requirements stay unchanged.
+
 ## 0.3.4 — 2026-12-21
 
 - Adapt operators 100–105 through the Extbase AfterObjectThawedEvent. Install the original Powermail Conditions 14 package from the licensed in2code repository. Remove the earlier rule patch from the host project and reinstall the package.

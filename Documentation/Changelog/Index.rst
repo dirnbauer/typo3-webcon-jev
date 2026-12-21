@@ -5,6 +5,11 @@
 Changelog
 =========
 
+0.3.5 — 2026-12-21
+==================
+
+*   Update the development lock to TYPO3 14.3.14 and refresh dependencies checked by CI. The runtime requirements stay unchanged.
+
 0.3.4 — 2026-12-21
 ==================
 
