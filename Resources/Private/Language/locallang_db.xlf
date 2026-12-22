@@ -91,7 +91,7 @@
         <source>Options</source>
       </trans-unit>
       <trans-unit id="tx_webconjev_question.criteria.description" xml:space="preserve">
-        <source>A choice needs at least two options, a score at least two levels in order from lowest to highest, and a noul may describe what yes and no mean.</source>
+        <source>A choice needs at least two options, and a score needs at least two levels ordered from lowest to highest. A noul may optionally describe what yes and no mean.</source>
       </trans-unit>
       <trans-unit id="tx_webconjev_criterion" xml:space="preserve">
         <source>Option</source>

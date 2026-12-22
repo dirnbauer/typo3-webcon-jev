@@ -33,7 +33,7 @@
       </trans-unit>
       <trans-unit id="decisions.intro" resname="decisions.intro" xml:space="preserve">
         <source>A decision is a set of typed questions Jev answers about one kind of state — a form submission, say — and what happens when the answer is not certain enough to act on.</source>
-        <target state="final">Eine Entscheidung ist eine Reihe typisierter Fragen, die Jev zu einer Art von Zustand beantwortet — etwa einer Formular-Einsendung —, und was passiert, wenn die Antwort nicht sicher genug ist, um danach zu handeln.</target>
+        <target state="final">Eine Entscheidung bündelt typisierte Fragen, die Jev zu einem Zustand beantwortet, etwa zu einer Formular-Einsendung. Sie legt auch fest, was passiert, wenn die Antwort zu unsicher ist.</target>
       </trans-unit>
       <trans-unit id="decisions.new" resname="decisions.new" xml:space="preserve">
         <source>New decision</source>
@@ -105,7 +105,7 @@
       </trans-unit>
       <trans-unit id="decisions.runs.fallbacks" resname="decisions.runs.fallbacks" xml:space="preserve">
         <source>{count, plural, one {# fallback} other {# fallbacks}}</source>
-        <target state="final">{count, plural, one {# Rückfall} other {# Rückfälle}}</target>
+        <target state="final">{count, plural, one {# Fallback} other {# Fallbacks}}</target>
       </trans-unit>
       <trans-unit id="decisions.runs.none" resname="decisions.runs.none" xml:space="preserve">
         <source>No runs</source>
@@ -293,7 +293,7 @@
       </trans-unit>
       <trans-unit id="editor.question.removedHint" resname="editor.question.removedHint" xml:space="preserve">
         <source>Nothing is stored until you save.</source>
-        <target state="final">Gespeichert wird erst beim Speichern.</target>
+        <target state="final">Änderungen werden erst beim Speichern übernommen.</target>
       </trans-unit>
       <trans-unit id="editor.question.restored" resname="editor.question.restored" xml:space="preserve">
         <source>Question %d restored</source>
@@ -397,7 +397,7 @@
       </trans-unit>
       <trans-unit id="editor.errors.title" resname="editor.errors.title" xml:space="preserve">
         <source>{count, plural, one {One field needs attention} other {# fields need attention}}</source>
-        <target state="final">{count, plural, one {Ein Feld braucht Aufmerksamkeit} other {# Felder brauchen Aufmerksamkeit}}</target>
+        <target state="final">{count, plural, one {Bitte 1 Feld prüfen} other {Bitte # Felder prüfen}}</target>
       </trans-unit>
       <trans-unit id="editor.saved.title" resname="editor.saved.title" xml:space="preserve">
         <source>Decision saved</source>
@@ -417,7 +417,7 @@
       </trans-unit>
       <trans-unit id="editor.leave.message" resname="editor.leave.message" xml:space="preserve">
         <source>The decision has unsaved changes. They are lost if you leave now.</source>
-        <target state="final">Die Entscheidung hat ungespeicherte Änderungen. Sie gehen verloren, wenn Sie jetzt gehen.</target>
+        <target state="final">Die Entscheidung hat ungespeicherte Änderungen. Sie gehen verloren, wenn Sie die Ansicht jetzt verlassen.</target>
       </trans-unit>
       <trans-unit id="editor.leave.stay" resname="editor.leave.stay" xml:space="preserve">
         <source>Keep editing</source>
@@ -445,7 +445,7 @@
       </trans-unit>
       <trans-unit id="field.title.help" resname="field.title.help" xml:space="preserve">
         <source>What editors call this decision.</source>
-        <target state="final">Wie Redakteure diese Entscheidung nennen.</target>
+        <target state="final">Name dieser Entscheidung für die Redaktion.</target>
       </trans-unit>
       <trans-unit id="field.identifier" resname="field.identifier" xml:space="preserve">
         <source>Identifier</source>
@@ -529,7 +529,7 @@
       </trans-unit>
       <trans-unit id="field.question.instructions.help" resname="field.question.instructions.help" xml:space="preserve">
         <source>Put it as you would to a colleague who can only see the state — no background, no examples of the answer you want. Ask about one thing: a low confidence usually means the question asks two.</source>
-        <target state="final">So formulieren, wie man es einer Kollegin sagen würde, die nur den Zustand sieht — kein Hintergrund, keine Beispielantworten. Nur eine Sache fragen: Eine niedrige Konfidenz heißt meist, dass die Frage zwei stellt.</target>
+        <target state="final">So formulieren, wie Sie es im Team jemandem sagen würden, der nur den Zustand sieht — ohne Hintergrund und Beispielantworten. Stellen Sie nur eine Frage: Niedrige Konfidenz deutet meist auf zwei Fragen hin.</target>
       </trans-unit>
       <trans-unit id="field.question.instructions.placeholder" resname="field.question.instructions.placeholder" xml:space="preserve">
         <source>Which department should answer this enquiry?</source>
@@ -605,11 +605,11 @@
       </trans-unit>
       <trans-unit id="playground.disabled" resname="playground.disabled" xml:space="preserve">
         <source>Jev is switched off in the extension configuration — a run shows the fallback a form would get.</source>
-        <target state="final">Jev ist in der Extension-Konfiguration ausgeschaltet — ein Aufruf zeigt den Rückfall, den ein Formular bekäme.</target>
+        <target state="final">Jev ist in der Extension-Konfiguration deaktiviert — ein Aufruf zeigt den Fallback, den ein Formular verwenden würde.</target>
       </trans-unit>
       <trans-unit id="playground.noToken" resname="playground.noToken" xml:space="preserve">
         <source>No API token is stored — a run shows the fallback a form would get.</source>
-        <target state="final">Es ist kein API-Token hinterlegt — ein Aufruf zeigt den Rückfall, den ein Formular bekäme.</target>
+        <target state="final">Es ist kein API-Token hinterlegt — ein Aufruf zeigt den Fallback, den ein Formular verwenden würde.</target>
       </trans-unit>
       <trans-unit id="playground.empty" resname="playground.empty" xml:space="preserve">
         <source>Add a question to try the decision.</source>
@@ -673,7 +673,7 @@
       </trans-unit>
       <trans-unit id="playground.fallback.title" resname="playground.fallback.title" xml:space="preserve">
         <source>No answer — the default outcome would be used</source>
-        <target state="final">Keine Antwort — das Standard-Ergebnis würde verwendet</target>
+        <target state="final">Keine Antwort — hier greift das Standard-Ergebnis</target>
       </trans-unit>
       <trans-unit id="playground.confidence" resname="playground.confidence" xml:space="preserve">
         <source>%s sure</source>
@@ -681,7 +681,7 @@
       </trans-unit>
       <trans-unit id="playground.weak" resname="playground.weak" xml:space="preserve">
         <source>Below the threshold of %s: a form would use the default outcome and flag the submission for a person.</source>
-        <target state="final">Unter der Schwelle von %s: Ein Formular würde das Standard-Ergebnis verwenden und die Einsendung für eine Person markieren.</target>
+        <target state="final">Unter der Schwelle von %s: Ein Formular würde das Standard-Ergebnis verwenden und die Einsendung zur manuellen Prüfung markieren.</target>
       </trans-unit>
       <trans-unit id="playground.distribution" resname="playground.distribution" xml:space="preserve">
         <source>Probabilities for %s</source>
@@ -701,11 +701,11 @@
       </trans-unit>
       <trans-unit id="playground.routing" resname="playground.routing" xml:space="preserve">
         <source>Where this would go</source>
-        <target state="final">Wohin das ginge</target>
+        <target state="final">Wohin die Einsendung ginge</target>
       </trans-unit>
       <trans-unit id="playground.review" resname="playground.review" xml:space="preserve">
         <source>Needs a person</source>
-        <target state="final">Braucht eine Person</target>
+        <target state="final">Manuelle Prüfung nötig</target>
       </trans-unit>
       <trans-unit id="playground.default" resname="playground.default" xml:space="preserve">
         <source>default outcome</source>
@@ -729,7 +729,7 @@
       </trans-unit>
       <trans-unit id="runs.intro" resname="runs.intro" xml:space="preserve">
         <source>Every call: when, where from, what it answered, how sure it was, how long it took and what it cost. “Cached” never reached the API and cost nothing; “Fallback” means the default outcome was used — the reason is next to it.</source>
-        <target state="final">Jeder Aufruf: wann, woher, was geantwortet wurde, wie sicher, wie lange er dauerte und was er kostete. „Aus dem Cache“ hat die API nie erreicht und nichts gekostet; „Rückfall“ heißt, das Standard-Ergebnis wurde verwendet — der Grund steht daneben.</target>
+        <target state="final">Jeder Aufruf: wann, woher, was geantwortet wurde, wie sicher, wie lange er dauerte und was er kostete. „Aus dem Cache“ hat die API nie erreicht und nichts gekostet; „Fallback“ heißt, das Standard-Ergebnis wurde verwendet — der Grund steht daneben.</target>
       </trans-unit>
       <trans-unit id="runs.filter.label" resname="runs.filter.label" xml:space="preserve">
         <source>Filter the run log</source>
@@ -857,7 +857,7 @@
       </trans-unit>
       <trans-unit id="outcome.fallback" resname="outcome.fallback" xml:space="preserve">
         <source>Fallback</source>
-        <target state="final">Rückfall</target>
+        <target state="final">Fallback</target>
       </trans-unit>
       <trans-unit id="pagination.label" resname="pagination.label" xml:space="preserve">
         <source>Pages</source>
@@ -897,11 +897,11 @@
       </trans-unit>
       <trans-unit id="connection.noToken.message" resname="connection.noToken.message" xml:space="preserve">
         <source>Jev is a managed API and needs a key from TypeSafe. Until one is stored, every decision falls back to its default outcome.</source>
-        <target state="final">Jev ist eine verwaltete API und braucht einen Schlüssel von TypeSafe. Bis einer hinterlegt ist, fällt jede Entscheidung auf ihr Standard-Ergebnis zurück.</target>
+        <target state="final">Jev ist eine verwaltete API und benötigt einen API-Key von TypeSafe. Bis einer hinterlegt ist, fällt jede Entscheidung auf ihr Standard-Ergebnis zurück.</target>
       </trans-unit>
       <trans-unit id="connection.noToken.step1" resname="connection.noToken.step1" xml:space="preserve">
         <source>Put the key into the environment variable</source>
-        <target state="final">Den Schlüssel in die Umgebungsvariable schreiben:</target>
+        <target state="final">Den API-Key in die Umgebungsvariable schreiben:</target>
       </trans-unit>
       <trans-unit id="connection.noToken.step2" resname="connection.noToken.step2" xml:space="preserve">
         <source>Then move it into the vault:</source>
@@ -1081,7 +1081,7 @@
       </trans-unit>
       <trans-unit id="connection.cost.fallbacks" resname="connection.cost.fallbacks" xml:space="preserve">
         <source>Fell back</source>
-        <target state="final">Zurückgefallen</target>
+        <target state="final">Fallbacks</target>
       </trans-unit>
       <trans-unit id="connection.cost.tokens" resname="connection.cost.tokens" xml:space="preserve">
         <source>Input tokens</source>
@@ -1097,7 +1097,7 @@
       </trans-unit>
       <trans-unit id="connection.cost.note" resname="connection.cost.note" xml:space="preserve">
         <source>Tokens, cost and latency count the calls that reached the API: an answer from the cache is free. Fallbacks are counted next to calls because a form that quietly fell back for a week looks exactly like one that worked.</source>
-        <target state="final">Tokens, Kosten und Dauer zählen die Aufrufe, die bei der API ankamen: Eine Antwort aus dem Cache ist kostenlos. Rückfälle stehen neben den Aufrufen, weil ein Formular, das eine Woche lang still zurückfiel, genauso aussieht wie eines, das funktioniert hat.</target>
+        <target state="final">Tokens, Kosten und Dauer zählen nur Aufrufe, die die API erreichen: Eine Antwort aus dem Cache ist kostenlos. Fallbacks stehen direkt daneben, weil ein Formular mit unbemerkten Fallbacks sonst wie ein funktionierendes wirkt.</target>
       </trans-unit>
       <trans-unit id="connection.cost.runLog" resname="connection.cost.runLog" xml:space="preserve">
         <source>Open the run log</source>
@@ -1117,7 +1117,7 @@
       </trans-unit>
       <trans-unit id="api.save.invalid" resname="api.save.invalid" xml:space="preserve">
         <source>{count, plural, one {One field needs attention — the decision was not saved.} other {# fields need attention — the decision was not saved.}}</source>
-        <target state="final">{count, plural, one {Ein Feld braucht Aufmerksamkeit — die Entscheidung wurde nicht gespeichert.} other {# Felder brauchen Aufmerksamkeit — die Entscheidung wurde nicht gespeichert.}}</target>
+        <target state="final">{count, plural, one {Bitte 1 Feld prüfen — die Entscheidung wurde nicht gespeichert.} other {Bitte # Felder prüfen — die Entscheidung wurde nicht gespeichert.}}</target>
       </trans-unit>
       <trans-unit id="api.save.refused" resname="api.save.refused" xml:space="preserve">
         <source>TYPO3 refused to save the decision. The system log says why.</source>
@@ -1141,7 +1141,7 @@
       </trans-unit>
       <trans-unit id="api.playground.invalid" resname="api.playground.invalid" xml:space="preserve">
         <source>{count, plural, one {One field needs attention before the decision can be asked.} other {# fields need attention before the decision can be asked.}}</source>
-        <target state="final">{count, plural, one {Ein Feld braucht Aufmerksamkeit, bevor die Entscheidung gestellt werden kann.} other {# Felder brauchen Aufmerksamkeit, bevor die Entscheidung gestellt werden kann.}}</target>
+        <target state="final">{count, plural, one {Bitte 1 Feld prüfen, bevor der Testlauf startet.} other {Bitte # Felder prüfen, bevor der Testlauf startet.}}</target>
       </trans-unit>
       <trans-unit id="api.playground.notFound" resname="api.playground.notFound" xml:space="preserve">
         <source>That decision does not exist.</source>

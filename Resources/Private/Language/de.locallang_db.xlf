@@ -53,7 +53,7 @@
       </trans-unit>
       <trans-unit id="tx_webconjev_decision.confidenceThreshold.description" xml:space="preserve">
         <source>How certain an answer has to be before it is acted on. Below it, the default outcome is used and the submission is flagged for a human. 0.5 and below is a coin toss; above 0.9 is a clear read.</source>
-        <target>Wie sicher eine Antwort sein muss, damit danach gehandelt wird. Darunter greift das Standard-Ergebnis und die Einsendung wird für eine Person markiert. 0,5 und darunter ist Münzwurf, über 0,9 ist eindeutig.</target>
+        <target>Wie sicher eine Antwort sein muss, damit danach gehandelt wird. Darunter greift das Standard-Ergebnis und die Einsendung wird zur manuellen Prüfung markiert. 0,5 und darunter ist Münzwurf, über 0,9 ist eindeutig.</target>
       </trans-unit>
       <trans-unit id="tx_webconjev_decision.defaultOutcome" xml:space="preserve">
         <source>Default outcome</source>
@@ -113,7 +113,7 @@
       </trans-unit>
       <trans-unit id="tx_webconjev_question.instructions.description" xml:space="preserve">
         <source>Put it as you would to a colleague who can only see the state — no background, no examples of the answer you want.</source>
-        <target>So formulieren, wie man es einer Kollegin sagen würde, die nur den Zustand sieht — kein Hintergrund, keine Beispielantworten.</target>
+        <target>So formulieren, wie Sie es im Team jemandem sagen würden, der nur den Zustand sieht — ohne Hintergrund und Beispielantworten.</target>
       </trans-unit>
       <trans-unit id="tx_webconjev_question.criteria" xml:space="preserve">
         <source>Options</source>

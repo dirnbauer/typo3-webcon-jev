@@ -25,7 +25,7 @@
         <source>Decisions</source>
       </trans-unit>
       <trans-unit id="decisions.intro" resname="decisions.intro" xml:space="preserve">
-        <source>A decision is a set of typed questions Jev answers about one kind of state — a form submission, say — and what happens when the answer is not certain enough to act on.</source>
+        <source>A decision groups typed questions Jev answers about one kind of state, such as a form submission. It also defines what happens when the answer is too uncertain.</source>
       </trans-unit>
       <trans-unit id="decisions.new" resname="decisions.new" xml:space="preserve">
         <source>New decision</source>
