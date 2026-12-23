@@ -5,6 +5,11 @@
 Changelog
 =========
 
+0.3.6 — 2026-12-23
+==================
+
+*   Clarify the German labels and split long decision descriptions into shorter sentences.
+
 0.3.5 — 2026-12-21
 ==================
 

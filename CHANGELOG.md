@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.6 — 2026-12-23
+
+### Changed
+
+- Clarify the German labels and split long decision descriptions into shorter sentences.
+
 ## 0.3.5 — 2026-12-21
 
 - Update the development lock to TYPO3 14.3.14 and refresh dependencies checked by CI. The runtime requirements stay unchanged.
