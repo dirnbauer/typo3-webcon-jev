@@ -8,7 +8,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
+  COMPOSER_CACHE_DIR: /home/runner/.cache/composer
   # The job token is for the API rate limit of the public packages.
   COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
 
@@ -37,6 +42,14 @@ jobs:
       - run: composer validate --strict
       - name: Drop the licensed in2code packages from this checkout
         run: Build/Scripts/ci-drop-private-packages.sh
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-interaction --no-progress
       - name: Audit all dependencies
         run: composer audit --abandoned=fail
@@ -68,6 +81,14 @@ jobs:
           extensions: intl, sodium
       - name: Drop the licensed in2code packages from this checkout
         run: Build/Scripts/ci-drop-private-packages.sh
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-interaction --no-progress
       - run: .Build/bin/phpstan analyse -c Build/phpstan/without-powermail.neon --no-progress --memory-limit=1G
 
@@ -88,6 +109,14 @@ jobs:
           extensions: intl, sodium
       - name: Drop the licensed in2code packages from this checkout
         run: Build/Scripts/ci-drop-private-packages.sh
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-interaction --no-progress
       - run: composer ci:tests:unit -- --exclude-group powermail
 
@@ -127,5 +156,13 @@ jobs:
           extensions: intl, mbstring, pdo_mysql, mysqli, gd, zip, sodium
       - name: Drop the licensed in2code packages from this checkout
         run: Build/Scripts/ci-drop-private-packages.sh
+      - name: Cache Composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /home/runner/.cache/composer/files
+          key: composer-files-${{ runner.os }}-${{ hashFiles('composer.json', 'composer.lock') }}
+          restore-keys: |
+            composer-files-${{ runner.os }}-
+
       - run: composer install --no-interaction --no-progress
       - run: composer ci:tests:functional -- --exclude-group powermail

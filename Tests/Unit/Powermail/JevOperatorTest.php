@@ -102,10 +102,10 @@ final class JevOperatorTest extends TestCase
     #[Test]
     public function everyOperatorSitsInTheRangePowermailCondReservesForOthers(): void
     {
-        foreach (JevOperator::cases() as $operator) {
-            self::assertGreaterThanOrEqual(100, $operator->value, $operator->name);
-        }
-        self::assertCount(count(JevOperator::cases()), array_unique(JevOperator::values()));
+        $values = JevOperator::values();
+        self::assertNotEmpty($values);
+        self::assertGreaterThanOrEqual(100, min($values));
+        self::assertCount(count(JevOperator::cases()), array_unique($values));
     }
 
     #[Test]
