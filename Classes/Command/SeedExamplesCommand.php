@@ -23,7 +23,7 @@ use Webconsulting\WebconJev\Support\Cast;
 )]
 final class SeedExamplesCommand extends Command
 {
-    private const LAB_SLUG = '/desiderio/forms';
+    private const LAB_SLUG = '/extensions/powermail/forms';
 
     public function __construct(
         private readonly ExampleSeeder $seeder,

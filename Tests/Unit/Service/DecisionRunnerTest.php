@@ -211,18 +211,56 @@ final class DecisionRunnerTest extends TestCase
         self::assertSame(2, $client->calls, 'an answer one model gave is not reused for another');
     }
 
+    #[Test]
+    public function changingConfiguredDefaultModelDoesNotReuseStaleCache(): void
+    {
+        $cache = new ArrayCache();
+        $firstClient = new FakeJevClient(self::answered('sales'));
+        $secondClient = new FakeJevClient(self::answered('support'));
+        $decision = self::decision();
+
+        $firstRunner = self::runner($firstClient, $cache, cacheLifetime: 300, model: 'jev-alpha');
+        $secondRunner = self::runner($secondClient, $cache, cacheLifetime: 300, model: 'jev-beta');
+
+        $first = $firstRunner->run($decision, ['field' => ['message' => 'Buy']]);
+        $second = $secondRunner->run($decision, ['field' => ['message' => 'Buy']]);
+
+        self::assertSame(1, $firstClient->calls);
+        self::assertSame('jev-alpha', $firstClient->lastModel);
+        self::assertSame(1, $secondClient->calls);
+        self::assertSame('jev-beta', $secondClient->lastModel);
+        self::assertFalse($second->result->fromCache);
+        self::assertSame('sales', $first->answer('department')?->choice);
+        self::assertSame('support', $second->answer('department')?->choice);
+    }
+
+    #[Test]
+    public function malformedUtf8InputFallsBackInsteadOfCrashing(): void
+    {
+        $client = new FakeJevClient(self::answered('sales'));
+        $runner = self::runner($client, new ArrayCache(), cacheLifetime: 300);
+
+        $outcome = $runner->run(self::decision(), ['field' => ['message' => "\xB1\x31"]]);
+
+        self::assertTrue($outcome->isFallback());
+        self::assertSame('office@example.com', $outcome->outcomeFor('department'));
+        self::assertSame(0, $client->calls);
+    }
+
     private static function runner(
         JevClientInterface $client,
         FrontendInterface $cache,
         int $cacheLifetime = 0,
         int $maxCallsPerMinute = 0,
         bool $enabled = true,
+        string $model = 'jev-latest',
     ): DecisionRunner {
         $settings = TestSettings::with([
             'cacheLifetime' => (string)$cacheLifetime,
             'maxCallsPerMinute' => (string)$maxCallsPerMinute,
             'enabled' => $enabled ? '1' : '0',
             'logRuns' => '0',
+            'model' => $model,
         ]);
 
         // With logRuns off the logger never touches the pool, so a mock that must not be called
@@ -232,7 +270,7 @@ final class DecisionRunnerTest extends TestCase
         return new DecisionRunner(
             $client,
             new StateBuilder(),
-            new RunLogger($pool, $settings),
+            new RunLogger($pool, $settings, new NullLogger()),
             $settings,
             $cache,
             new NullLogger(),

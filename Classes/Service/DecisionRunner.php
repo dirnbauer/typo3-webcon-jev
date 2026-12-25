@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Webconsulting\WebconJev\Service;
 
+use JsonException;
 use Psr\Log\LoggerInterface;
 use TYPO3\CMS\Core\Cache\Frontend\FrontendInterface;
 use Webconsulting\WebconJev\Client\Dto\Answer;
@@ -78,8 +79,25 @@ final readonly class DecisionRunner
             return $this->fallback($decision, 'no API token is configured', $runContext, $origin, '');
         }
 
+        $effectiveModel = $this->resolveModel($decision);
         $state = $this->stateBuilder->build($decision, $context);
-        $stateHash = $this->hash($decision, $questions, $state);
+        try {
+            $stateHash = $this->hash($decision, $questions, $state, $effectiveModel);
+        } catch (JsonException $exception) {
+            $this->logger->warning('A Jev decision fell back because its state could not be encoded.', [
+                'decision' => $decision->identifier,
+                'exception' => $exception->getMessage(),
+            ]);
+
+            return $this->fallback(
+                $decision,
+                'the state could not be encoded as JSON',
+                $runContext,
+                $origin,
+                '',
+                $effectiveModel,
+            );
+        }
 
         $cached = $this->readCache($decision, $stateHash);
         if ($cached !== null) {
@@ -96,18 +114,19 @@ final readonly class DecisionRunner
                 $runContext,
                 $origin,
                 $stateHash,
+                $effectiveModel,
             );
         }
 
         try {
-            $result = $this->client->ask($state, $questions, $decision->model !== '' ? $decision->model : null);
+            $result = $this->client->ask($state, $questions, $effectiveModel);
         } catch (JevException $exception) {
             $this->logger->warning('A Jev decision fell back.', [
                 'decision' => $decision->identifier,
                 'exception' => $exception->getMessage(),
             ]);
 
-            return $this->fallback($decision, $exception->getMessage(), $runContext, $origin, $stateHash);
+            return $this->fallback($decision, $exception->getMessage(), $runContext, $origin, $stateHash, $effectiveModel);
         }
 
         $this->writeCache($decision, $stateHash, $result);
@@ -122,25 +141,33 @@ final readonly class DecisionRunner
         string $runContext,
         string $origin,
         string $stateHash,
+        ?string $model = null,
     ): DecisionOutcome {
-        $result = DecisionResult::fallback($reason, $decision->model);
+        $result = DecisionResult::fallback($reason, $model ?? $this->resolveModel($decision));
         $this->runLogger->log($decision, $result, $runContext, $origin, $stateHash);
 
         return new DecisionOutcome($decision, $result);
     }
 
+    private function resolveModel(Decision $decision): string
+    {
+        return $decision->model !== '' ? $decision->model : $this->settings->model();
+    }
+
     /**
      * @param array<string, Question>     $questions
      * @param string|array<string, mixed> $state
+     *
+     * @throws JsonException
      */
-    private function hash(Decision $decision, array $questions, string|array $state): string
+    private function hash(Decision $decision, array $questions, string|array $state, string $model): string
     {
-        // Everything the answer depends on. The model is part of it: an answer one model gave is not
-        // the answer to ask another for, and nothing flushes the cache when a decision's model changes.
+        // Everything the answer depends on. The resolved model is part of it: an answer one model
+        // gave is not the answer to ask another for, including when the configured default changes.
         return hash('xxh128', json_encode([
             'decision' => $decision->uid,
             'language' => $decision->languageId,
-            'model' => $decision->model,
+            'model' => $model,
             'questions' => array_map(static fn(Question $question): array => $question->toPayload(), $questions),
             'state' => $state,
         ], JSON_THROW_ON_ERROR));

@@ -95,7 +95,13 @@ final readonly class HttpJevClient implements JevClientInterface
                 'http_errors' => false,
             ]);
         } catch (Throwable $exception) {
-            throw new UnavailableException('Could not reach Jev: ' . $exception->getMessage(), 0, $exception);
+            $this->logger->warning('Jev request transport failed.', [
+                'reason' => 'transport_error',
+                'endpoint' => $this->safeEndpoint(),
+                'exception' => $exception::class,
+            ]);
+
+            throw new UnavailableException('Could not reach Jev.', 0, $exception);
         }
 
         $status = $response->getStatusCode();
@@ -103,18 +109,29 @@ final readonly class HttpJevClient implements JevClientInterface
             return $response;
         }
 
-        $detail = $this->errorDetail($response);
+        $reason = match (true) {
+            $status === 401, $status === 403 => 'authentication_failed',
+            $status === 429, $status === 529 => 'rate_limited',
+            $status === 422 => 'invalid_question',
+            $status >= 500 => 'server_error',
+            default => 'http_error',
+        };
+        $this->logger->warning('Jev API returned an error response.', [
+            'reason' => $reason,
+            'endpoint' => $this->safeEndpoint(),
+            'status' => $status,
+        ]);
 
         throw match (true) {
             $status === 401, $status === 403 => new AuthenticationException(
-                'Jev rejected the API token: ' . $detail,
+                sprintf('Jev rejected the API token (HTTP %d).', $status),
             ),
             $status === 429, $status === 529 => new RateLimitException(
-                'Jev is rate limiting or overloaded: ' . $detail,
+                sprintf('Jev is rate limiting or overloaded (HTTP %d).', $status),
             ),
-            $status === 422 => new InvalidQuestionException('Jev rejected the questions: ' . $detail),
-            $status >= 500 => new UnavailableException(sprintf('Jev returned HTTP %d: %s', $status, $detail)),
-            default => new JevException(sprintf('Jev returned HTTP %d: %s', $status, $detail)),
+            $status === 422 => new InvalidQuestionException('Jev rejected the questions (HTTP 422).'),
+            $status >= 500 => new UnavailableException(sprintf('Jev returned HTTP %d.', $status)),
+            default => new JevException(sprintf('Jev returned HTTP %d.', $status)),
         };
     }
 
@@ -130,11 +147,24 @@ final readonly class HttpJevClient implements JevClientInterface
         try {
             $decoded = json_decode((string)$response->getBody(), true, 512, JSON_THROW_ON_ERROR);
         } catch (JsonException $exception) {
+            $this->logger->warning('Jev returned a non-JSON response.', [
+                'reason' => 'invalid_json',
+                'endpoint' => $this->safeEndpoint(),
+                'status' => $response->getStatusCode(),
+                'exception' => $exception::class,
+            ]);
+
             throw new InvalidResponseException('Jev did not answer with JSON.', 0, $exception);
         }
 
         $body = Cast::map($decoded);
         if ($body === [] || !is_array($body['answers'] ?? null)) {
+            $this->logger->warning('Jev returned a response without an "answers" object.', [
+                'reason' => 'missing_answers',
+                'endpoint' => $this->safeEndpoint(),
+                'status' => $response->getStatusCode(),
+            ]);
+
             throw new InvalidResponseException('Jev answered without an "answers" object.');
         }
         $raw = Cast::map($body['answers']);
@@ -156,17 +186,21 @@ final readonly class HttpJevClient implements JevClientInterface
         );
     }
 
-    private function errorDetail(ResponseInterface $response): string
+    /**
+     * Strips userinfo, query string and fragment before logging so credentials or tokens in a
+     * configured URL never reach log files.
+     */
+    private function safeEndpoint(): string
     {
-        $body = (string)$response->getBody();
-        $decoded = Cast::map(json_decode($body, true));
-        foreach (['error', 'message', 'detail'] as $key) {
-            $detail = Cast::trimmed($decoded[$key] ?? null);
-            if ($detail !== '') {
-                return $detail;
-            }
+        $parts = parse_url($this->settings->endpoint());
+        if (!is_array($parts) || !isset($parts['host'])) {
+            return '';
         }
 
-        return mb_substr(trim($body), 0, 500);
+        $scheme = isset($parts['scheme']) ? $parts['scheme'] . '://' : '';
+        $port = isset($parts['port']) ? ':' . $parts['port'] : '';
+        $path = $parts['path'] ?? '';
+
+        return $scheme . $parts['host'] . $port . $path;
     }
 }

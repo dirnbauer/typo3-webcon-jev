@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace Webconsulting\WebconJev\Service;
 
+use Psr\Log\LoggerInterface;
+use Psr\Log\NullLogger;
+use Throwable;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
@@ -38,6 +41,7 @@ final readonly class RunLogger
     public function __construct(
         private ConnectionPool $connectionPool,
         private Settings $settings,
+        private LoggerInterface $logger = new NullLogger(),
     ) {}
 
     public function log(
@@ -51,31 +55,41 @@ final readonly class RunLogger
             return;
         }
 
-        $answers = array_map(static fn(Answer $answer): array => $answer->toArray(), $result->answers);
-        $now = Cast::int($GLOBALS['EXEC_TIME'] ?? null, time());
+        try {
+            $answers = array_map(static fn(Answer $answer): array => $answer->toArray(), $result->answers);
+            $encodedAnswers = json_encode($answers, JSON_THROW_ON_ERROR);
+            $now = Cast::int($GLOBALS['EXEC_TIME'] ?? null, time());
 
-        $this->connectionPool->getConnectionForTable(self::TABLE)->insert(self::TABLE, [
-            'pid' => 0,
-            'crdate' => $now,
-            'tstamp' => $now,
-            // Cut to the columns rather than refused by them: the identifier and the context come
-            // from integrations, and a log row that fails to insert must not break the call it logs.
-            'decision' => max(0, $decision->uid),
-            'decision_identifier' => mb_substr($decision->identifier, 0, 64),
-            'context' => mb_substr($context, 0, 32),
-            'origin' => mb_substr($origin, 0, 250),
-            'model' => mb_substr($result->model, 0, 64),
-            'state_hash' => $stateHash,
-            'question_count' => count($decision->questions),
-            'duration_ms' => $result->durationMs,
-            'input_tokens' => $result->usage->inputTokens,
-            'output_tokens' => $result->usage->outputTokens,
-            'cost_usd' => $result->usage->costInUsd(),
-            'from_cache' => $result->fromCache ? 1 : 0,
-            'is_fallback' => $result->isFallback ? 1 : 0,
-            'fallback_reason' => mb_substr((string)$result->fallbackReason, 0, 250),
-            'answers' => json_encode($answers, JSON_THROW_ON_ERROR),
-        ]);
+            $this->connectionPool->getConnectionForTable(self::TABLE)->insert(self::TABLE, [
+                'pid' => 0,
+                'crdate' => $now,
+                'tstamp' => $now,
+                // Cut to the columns rather than refused by them: the identifier and the context come
+                // from integrations, and a log row that fails to insert must not break the call it logs.
+                'decision' => max(0, $decision->uid),
+                'decision_identifier' => mb_substr($decision->identifier, 0, 64),
+                'context' => mb_substr($context, 0, 32),
+                'origin' => mb_substr($origin, 0, 250),
+                'model' => mb_substr($result->model, 0, 64),
+                'state_hash' => $stateHash,
+                'question_count' => count($decision->questions),
+                'duration_ms' => $result->durationMs,
+                'input_tokens' => $result->usage->inputTokens,
+                'output_tokens' => $result->usage->outputTokens,
+                'cost_usd' => $result->usage->costInUsd(),
+                'from_cache' => $result->fromCache ? 1 : 0,
+                'is_fallback' => $result->isFallback ? 1 : 0,
+                'fallback_reason' => mb_substr((string)$result->fallbackReason, 0, 250),
+                'answers' => $encodedAnswers,
+            ]);
+        } catch (Throwable $exception) {
+            $this->logger->warning('Could not record Jev run log entry.', [
+                'decision' => $decision->identifier,
+                'context' => $context,
+                'exception' => $exception::class,
+                'code' => $exception->getCode(),
+            ]);
+        }
     }
 
     /**

@@ -23,6 +23,8 @@ final class FakeJevClient implements JevClientInterface
     /** @var array<string, Question> */
     public array $lastQuestions = [];
 
+    public ?string $lastModel = null;
+
     public function __construct(
         private readonly DecisionResult|Throwable $response,
         private readonly bool $configured = true,
@@ -33,6 +35,7 @@ final class FakeJevClient implements JevClientInterface
         $this->calls++;
         $this->lastState = $state;
         $this->lastQuestions = $questions;
+        $this->lastModel = $model;
 
         if ($this->response instanceof Throwable) {
             throw $this->response;
